@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CloudSphere</title>
+  <style>
+    /* ==========================================================================
+       CloudSphere - Modern Dark Theme (Self-Contained)
+       Black background with subtle blue accents, responsive layout & animations
+       ========================================================================== */
+    :root {
+      --bg-primary: #06080d;
+      --bg-secondary: #0b101b;
+      --bg-card: #0f1624;
+      --bg-card-hover: #141d2f;
+      --bg-input: #090d16;
+
+      --border-subtle: rgba(59, 130, 246, 0.14);
+      --border-strong: rgba(59, 130, 246, 0.35);
+
+      --accent-blue: #3b82f6;
+      --accent-blue-light: #60a5fa;
+      --accent-blue-dark: #1d4ed8;
+      --accent-glow: rgba(59, 130, 246, 0.18);
+
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+
+      --success: #10b981;
+      --success-bg: rgba(16, 185, 129, 0.12);
+      --warning: #f59e0b;
+      --warning-bg: rgba(245, 158, 11, 0.12);
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.12);
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --sidebar-width: 256px;
+      --topbar-height: 64px;
+      --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; font-size: 0.925rem; }
+
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: var(--bg-primary); }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent-blue-dark); }
+
+    @keyframes fadeInSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in { animation: fadeInSlide 0.28s ease forwards; }
+
+    .hidden { display: none !important; }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-blue-dark));
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.28);
+    }
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+      filter: brightness(1.06);
+    }
+    .btn-secondary {
+      background: rgba(59, 130, 246, 0.1);
+      color: var(--accent-blue-light);
+      border-color: var(--border-subtle);
+    }
+    .btn-secondary:hover {
+      background: rgba(59, 130, 246, 0.18);
+      border-color: var(--border-strong);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-secondary);
+      border-color: rgba(148, 163, 184, 0.15);
+    }
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-primary);
+    }
+    .btn-danger {
+      background: var(--danger-bg);
+      color: #f87171;
+      border-color: rgba(239, 68, 68, 0.25);
+    }
+    .btn-danger:hover {
+      background: rgba(239, 68, 68, 0.22);
+      border-color: rgba(239, 68, 68, 0.45);
+    }
+    .btn-sm { padding: 6px 12px; font-size: 0.82rem; }
+    .btn-block { width: 100%; }
+
+    /* ---------- Forms ---------- */
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+    .form-label { font-size: 0.84rem; font-weight: 500; color: var(--text-secondary); }
+    .form-control {
+      width: 100%;
+      padding: 10px 14px;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+    .form-control::placeholder { color: var(--text-muted); }
+    textarea.form-control { resize: vertical; min-height: 110px; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+
+    /* ---------- Badges ---------- */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .badge-active, .badge-success { background: var(--success-bg); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.25); }
+    .badge-maintenance, .badge-warning { background: var(--warning-bg); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.25); }
+    .badge-inactive, .badge-danger { background: var(--danger-bg); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.25); }
+    .badge-blue { background: rgba(59, 130, 246, 0.14); color: var(--accent-blue-light); border: 1px solid rgba(59, 130, 246, 0.28); }
+
+    /* ---------- Login Page ---------- */
+    .login-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(59, 130, 246, 0.14), transparent 40%),
+        radial-gradient(circle at 82% 80%, rgba(29, 78, 216, 0.12), transparent 42%),
+        var(--bg-primary);
+    }
+    .login-wrapper { width: 100%; max-width: 440px; }
+    .login-brand { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 24px; }
+    .brand-icon {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-blue-dark));
+      display: flex; align-items: center; justify-content: center; color: #fff;
+      box-shadow: 0 6px 20px rgba(59, 130, 246, 0.35);
+    }
+    .brand-title { font-size: 1.55rem; font-weight: 700; letter-spacing: -0.02em; }
+    .brand-title span { color: var(--accent-blue-light); }
+    .login-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+    .login-header { text-align: center; margin-bottom: 22px; }
+    .login-header h1 { font-size: 1.3rem; font-weight: 600; margin-bottom: 4px; }
+    .login-header p { font-size: 0.88rem; color: var(--text-secondary); }
+    .role-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      background: var(--bg-input); padding: 5px;
+      border-radius: var(--radius-sm); border: 1px solid var(--border-subtle);
+      margin-bottom: 20px;
+    }
+    .role-tab {
+      padding: 9px 12px; border: none; border-radius: 6px;
+      background: transparent; color: var(--text-secondary);
+      font-weight: 500; cursor: pointer; transition: all var(--transition);
+    }
+    .role-tab.active {
+      background: rgba(59, 130, 246, 0.18);
+      color: var(--accent-blue-light);
+      box-shadow: inset 0 0 0 1px rgba(59, 130, 246, 0.35);
+    }
+    .demo-box {
+      margin-top: 18px; padding: 14px;
+      background: rgba(59, 130, 246, 0.06);
+      border: 1px dashed rgba(59, 130, 246, 0.28);
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem; color: var(--text-secondary);
+    }
+    .demo-box-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 6px; color: var(--accent-blue-light); font-weight: 600;
+    }
+    .demo-creds { display: flex; flex-direction: column; gap: 2px; }
+    .demo-creds code { color: var(--text-primary); background: rgba(255, 255, 255, 0.06); padding: 1px 6px; border-radius: 4px; }
+    .alert-error {
+      background: var(--danger-bg); border: 1px solid rgba(239, 68, 68, 0.3);
+      color: #fca5a5; padding: 10px 12px; border-radius: var(--radius-sm);
+      font-size: 0.85rem; margin-bottom: 16px; display: none;
+    }
+
+    /* ---------- App Shell ---------- */
+    .app-shell { display: flex; min-height: 100vh; }
+    .sidebar {
+      width: var(--sidebar-width); background: var(--bg-secondary);
+      border-right: 1px solid var(--border-subtle);
+      display: flex; flex-direction: column;
+      position: fixed; top: 0; left: 0; bottom: 0; z-index: 40;
+      transition: transform 0.28s ease;
+    }
+    .sidebar-header {
+      height: var(--topbar-height); padding: 0 20px;
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .sidebar-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.15rem; }
+    .sidebar-brand .brand-icon { width: 32px; height: 32px; border-radius: 8px; }
+    .sidebar-nav { flex: 1; padding: 16px 12px; display: flex; flex-direction: column; gap: 4px; overflow-y: auto; }
+    .nav-section-label {
+      font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--text-muted); padding: 8px 12px 4px; font-weight: 600;
+    }
+    .nav-link {
+      display: flex; align-items: center; gap: 12px; padding: 10px 12px;
+      border-radius: var(--radius-sm); color: var(--text-secondary);
+      font-weight: 500; font-size: 0.92rem; border: 1px solid transparent;
+      background: transparent; width: 100%; text-align: left; cursor: pointer;
+      transition: all var(--transition);
+    }
+    .nav-link:hover { background: rgba(59, 130, 246, 0.08); color: var(--text-primary); }
+    .nav-link.active {
+      background: rgba(59, 130, 246, 0.14); color: var(--accent-blue-light);
+      border-color: rgba(59, 130, 246, 0.25);
+    }
+    .nav-link svg { width: 18px; height: 18px; flex-shrink: 0; }
+    .sidebar-footer { padding: 14px 12px; border-top: 1px solid var(--border-subtle); }
+    .user-pill {
+      display: flex; align-items: center; gap: 10px; padding: 10px;
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm); margin-bottom: 10px;
+    }
+    .avatar-circle {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-blue-dark));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 0.85rem; color: #fff; flex-shrink: 0;
+    }
+    .user-pill-info { overflow: hidden; }
+    .user-pill-name { font-size: 0.86rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .user-pill-role { font-size: 0.74rem; color: var(--accent-blue-light); }
+
+    .main-wrapper { flex: 1; margin-left: var(--sidebar-width); display: flex; flex-direction: column; min-width: 0; }
+    .topbar {
+      height: var(--topbar-height); background: rgba(11, 16, 27, 0.85);
+      backdrop-filter: blur(10px); border-bottom: 1px solid var(--border-subtle);
+      padding: 0 28px; display: flex; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 30;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 14px; }
+    .menu-toggle {
+      display: none; background: transparent; border: 1px solid var(--border-subtle);
+      color: var(--text-primary); padding: 7px 9px; border-radius: var(--radius-sm); cursor: pointer;
+    }
+    .page-title { font-size: 1.12rem; font-weight: 600; }
+    .topbar-actions { display: flex; align-items: center; gap: 10px; }
+    .main-content { padding: 28px; max-width: 1280px; width: 100%; margin: 0 auto; }
+
+    /* ---------- Cards & Grids ---------- */
+    .stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-bottom: 24px; }
+    .stat-card {
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md); padding: 20px;
+      transition: transform var(--transition), border-color var(--transition);
+    }
+    .stat-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+    .stat-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .stat-label { font-size: 0.84rem; color: var(--text-secondary); }
+    .stat-icon {
+      width: 36px; height: 36px; border-radius: 9px;
+      background: rgba(59, 130, 246, 0.12); color: var(--accent-blue-light);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .stat-value { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.02em; }
+    .stat-sub { font-size: 0.78rem; color: var(--text-muted); margin-top: 4px; }
+
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md); padding: 22px; margin-bottom: 22px;
+    }
+    .card-header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 14px; flex-wrap: wrap; margin-bottom: 18px;
+    }
+    .card-title { font-size: 1.05rem; font-weight: 600; }
+    .card-subtitle { font-size: 0.84rem; color: var(--text-secondary); }
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
+
+    .service-card {
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md); padding: 20px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+      transition: transform var(--transition), border-color var(--transition), background var(--transition);
+    }
+    .service-card:hover { transform: translateY(-3px); border-color: var(--border-strong); background: var(--bg-card-hover); }
+    .service-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .service-name { font-size: 1.05rem; font-weight: 600; margin-top: 6px; }
+    .service-desc { font-size: 0.86rem; color: var(--text-secondary); }
+    .service-specs {
+      font-size: 0.82rem; color: var(--accent-blue-light);
+      background: rgba(59, 130, 246, 0.08); padding: 8px 10px;
+      border-radius: 6px; border: 1px solid rgba(59, 130, 246, 0.15);
+    }
+    .service-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 12px; border-top: 1px solid var(--border-subtle);
+    }
+    .service-price { font-size: 1.1rem; font-weight: 700; }
+
+    /* ---------- Tables ---------- */
+    .table-responsive { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 620px; }
+    th, td { text-align: left; padding: 13px 14px; border-bottom: 1px solid var(--border-subtle); font-size: 0.89rem; }
+    th { color: var(--text-secondary); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    tbody tr { transition: background var(--transition); }
+    tbody tr:hover { background: rgba(59, 130, 246, 0.04); }
+    .actions-cell { display: flex; align-items: center; gap: 8px; }
+
+    /* ---------- Info & Messages ---------- */
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+    .info-item { background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 14px; }
+    .info-item-label { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 4px; }
+    .info-item-value { font-size: 0.95rem; font-weight: 600; color: var(--text-primary); word-break: break-word; }
+
+    .message-card {
+      background: var(--bg-input); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm); padding: 16px; margin-bottom: 12px;
+      transition: border-color var(--transition);
+    }
+    .message-card.unread { border-left: 3px solid var(--accent-blue); }
+    .message-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+    .message-body { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 12px; }
+
+    /* ---------- Modal ---------- */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(2, 4, 10, 0.78);
+      backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center;
+      padding: 20px; z-index: 60;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 480px; background: var(--bg-card);
+      border: 1px solid var(--border-strong); border-radius: var(--radius-lg);
+      padding: 24px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      animation: fadeInSlide 0.2s ease;
+    }
+    .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+    .modal-close { background: transparent; border: none; color: var(--text-secondary); font-size: 1.4rem; cursor: pointer; line-height: 1; }
+    .modal-close:hover { color: var(--text-primary); }
+
+    /* ---------- Toast ---------- */
+    #toast-container { position: fixed; bottom: 22px; right: 22px; display: flex; flex-direction: column; gap: 10px; z-index: 90; }
+    .toast {
+      background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border-strong);
+      padding: 12px 18px; border-radius: var(--radius-sm); font-size: 0.88rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); opacity: 0; transform: translateY(10px);
+      transition: all 0.25s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast-success { border-left: 3px solid var(--success); }
+    .toast-error { border-left: 3px solid var(--danger); }
+
+    .sidebar-overlay { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); z-index: 35; }
+    .sidebar-overlay.open { display: block; }
+    .section-view { display: none; }
+    .section-view.active { display: block; animation: fadeInSlide 0.25s ease; }
+
+    @media (max-width: 1024px) {
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 768px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .main-wrapper { margin-left: 0; }
+      .menu-toggle { display: inline-flex; }
+      .topbar { padding: 0 16px; }
+      .main-content { padding: 18px 16px; }
+      .stats-grid { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== LOGIN VIEW ==================== -->
+  <div id="view-login" class="login-page">
+    <div class="login-wrapper fade-in">
+      <div class="login-brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+          </svg>
+        </div>
+        <div class="brand-title">Cloud<span>Sphere</span></div>
+      </div>
+
+      <div class="login-card">
+        <div class="login-header">
+          <h1>Welcome back</h1>
+          <p>Select your portal to access the CloudSphere console</p>
+        </div>
+
+        <div class="role-tabs" role="tablist" aria-label="Login role">
+          <button type="button" class="role-tab active" data-role="user" role="tab" aria-selected="true">User Login</button>
+          <button type="button" class="role-tab" data-role="admin" role="tab" aria-selected="false">Admin Login</button>
+        </div>
+
+        <div id="login-error" class="alert-error" role="alert"></div>
+
+        <form id="login-form">
+          <div class="form-group">
+            <label class="form-label" for="login-email">Email Address</label>
+            <input type="email" id="login-email" class="form-control" placeholder="user@cloudsphere.io" required autocomplete="username" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="login-password">Password</label>
+            <input type="password" id="login-password" class="form-control" placeholder="Enter your password" required autocomplete="current-password" />
+          </div>
+          <button type="submit" id="login-submit-btn" class="btn btn-primary btn-block">Sign In as User</button>
+        </form>
+
+        <div class="demo-box">
+          <div class="demo-box-header">
+            <span id="demo-role-label">Demo User Credentials</span>
+            <button type="button" id="fill-demo-btn" class="btn btn-secondary btn-sm">Auto-fill</button>
+          </div>
+          <div class="demo-creds" id="demo-creds-text">
+            <span>Email: <code>user@cloudsphere.io</code></span>
+            <span>Password: <code>user123</code></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN INTERFACE ==================== -->
+  <div id="view-admin" class="app-shell hidden">
+    <div id="admin-sidebar-overlay" class="sidebar-overlay"></div>
+
+    <aside id="admin-sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+            </svg>
+          </div>
+          <span>Cloud<span style="color: var(--accent-blue-light);">Sphere</span></span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Admin Navigation">
+        <div class="nav-section-label">Admin Console</div>
+        <button class="nav-link active" data-admin-section="overview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          Dashboard
+        </button>
+        <button class="nav-link" data-admin-section="users">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Manage Users
+        </button>
+        <button class="nav-link" data-admin-section="services">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="6" rx="2"/><rect x="2" y="15" width="20" height="6" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+          Cloud Services
+        </button>
+        <button class="nav-link" data-admin-section="website">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          Website Info
+        </button>
+        <button class="nav-link" data-admin-section="messages">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Contact Messages
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-pill">
+          <div class="avatar-circle" id="admin-avatar">AM</div>
+          <div class="user-pill-info">
+            <div class="user-pill-name" id="admin-name">Alex Mercer</div>
+            <div class="user-pill-role">Admin Portal</div>
+          </div>
+        </div>
+        <button id="admin-logout-btn" class="btn btn-ghost btn-sm btn-block">Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="admin-menu-toggle" class="menu-toggle" aria-label="Toggle Menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <h1 id="admin-topbar-title" class="page-title">Admin Dashboard</h1>
+        </div>
+        <div class="topbar-actions">
+          <button id="reset-demo-btn" class="btn btn-ghost btn-sm">Reset Demo Data</button>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <section id="admin-sec-overview" class="section-view active">
+          <div class="stats-grid" id="admin-stats-grid"></div>
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Recent Contact Messages</h2>
+                <p class="card-subtitle">Latest inquiries submitted from the user portal</p>
+              </div>
+              <button class="btn btn-secondary btn-sm" data-admin-jump="messages">View All</button>
+            </div>
+            <div id="overview-messages-list"></div>
+          </div>
+        </section>
+
+        <section id="admin-sec-users" class="section-view">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">User Directory</h2>
+                <p class="card-subtitle">View, add, or remove sample CloudSphere user accounts</p>
+              </div>
+              <button id="open-add-user-btn" class="btn btn-primary btn-sm">+ Add User</button>
+            </div>
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th><th>Name</th><th>Email</th><th>Plan</th><th>Status</th><th>Joined</th><th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="users-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="admin-sec-services" class="section-view">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Cloud Service Management</h2>
+                <p class="card-subtitle">Update service availability, specs, or add new offerings</p>
+              </div>
+              <button id="open-add-service-btn" class="btn btn-primary btn-sm">+ Add Service</button>
+            </div>
+            <div id="admin-services-grid" class="cards-grid"></div>
+          </div>
+        </section>
+
+        <section id="admin-sec-website" class="section-view">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Website &amp; Platform Information</h2>
+                <p class="card-subtitle">Current configuration and environment details for CloudSphere</p>
+              </div>
+              <span class="badge badge-active">System Operational</span>
+            </div>
+            <div id="website-info-grid" class="info-grid"></div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Published Announcements</h2>
+                <p class="card-subtitle">Visible to all users in their dashboard</p>
+              </div>
+            </div>
+            <div id="admin-announcements-list"></div>
+          </div>
+        </section>
+
+        <section id="admin-sec-messages" class="section-view">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Contact Messages Inbox</h2>
+                <p class="card-subtitle">Messages sent by users via the Contact page</p>
+              </div>
+            </div>
+            <div id="messages-list"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== USER INTERFACE ==================== -->
+  <div id="view-user" class="app-shell hidden">
+    <div id="user-sidebar-overlay" class="sidebar-overlay"></div>
+
+    <aside id="user-sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+            </svg>
+          </div>
+          <span>Cloud<span style="color: var(--accent-blue-light);">Sphere</span></span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="User Navigation">
+        <div class="nav-section-label">User Portal</div>
+        <button class="nav-link active" data-user-section="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          Dashboard
+        </button>
+        <button class="nav-link" data-user-section="profile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          My Profile
+        </button>
+        <button class="nav-link" data-user-section="services">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="6" rx="2"/><rect x="2" y="15" width="20" height="6" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+          Cloud Services
+        </button>
+        <button class="nav-link" data-user-section="announcements">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          Announcements
+        </button>
+        <button class="nav-link" data-user-section="contact">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Contact Support
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-pill">
+          <div class="avatar-circle" id="user-avatar">EV</div>
+          <div class="user-pill-info">
+            <div class="user-pill-name" id="user-sidebar-name">Elena Vance</div>
+            <div class="user-pill-role" id="user-sidebar-plan">Pro Cloud</div>
+          </div>
+        </div>
+        <button id="user-logout-btn" class="btn btn-ghost btn-sm btn-block">Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="user-menu-toggle" class="menu-toggle" aria-label="Toggle Menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <h1 id="user-topbar-title" class="page-title">User Dashboard</h1>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-secondary btn-sm" data-user-jump="contact">Contact Support</button>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <section id="user-sec-dashboard" class="section-view active">
+          <div class="stats-grid" id="user-stats-grid"></div>
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Featured Cloud Services</h2>
+                <p class="card-subtitle">Live catalog managed by CloudSphere administrators</p>
+              </div>
+              <button class="btn btn-secondary btn-sm" data-user-jump="services">Explore All</button>
+            </div>
+            <div id="user-overview-services" class="cards-grid"></div>
+          </div>
+        </section>
+
+        <section id="user-sec-profile" class="section-view">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Profile Information</h2>
+                <p class="card-subtitle">Your CloudSphere account details and subscription status</p>
+              </div>
+              <span class="badge badge-active" id="profile-status-badge">Active</span>
+            </div>
+            <div id="profile-info-grid" class="info-grid"></div>
+          </div>
+        </section>
+
+        <section id="user-sec-services" class="section-view">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Available Cloud Services</h2>
+                <p class="card-subtitle">Browse compute, storage, database, and networking offerings</p>
+              </div>
+            </div>
+            <div id="user-services-grid" class="cards-grid"></div>
+          </div>
+        </section>
+
+        <section id="user-sec-announcements" class="section-view">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Platform Announcements</h2>
+                <p class="card-subtitle">Latest updates, maintenance notices, and feature releases</p>
+              </div>
+            </div>
+            <div id="user-announcements-list"></div>
+          </div>
+        </section>
+
+        <section id="user-sec-contact" class="section-view">
+          <div class="card" style="max-width: 720px;">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Contact CloudSphere Support</h2>
+                <p class="card-subtitle">Messages are delivered directly to the Admin Inbox</p>
+              </div>
+            </div>
+            <form id="contact-form">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label" for="contact-name">Your Name</label>
+                  <input type="text" id="contact-name" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="contact-email">Your Email</label>
+                  <input type="email" id="contact-email" class="form-control" required />
+                </div>
+              </div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label" for="contact-subject">Subject</label>
+                  <input type="text" id="contact-subject" class="form-control" placeholder="e.g. Requesting extra storage" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="contact-category">Category</label>
+                  <select id="contact-category" class="form-control">
+                    <option value="Technical Support">Technical Support</option>
+                    <option value="Billing & Plans">Billing &amp; Plans</option>
+                    <option value="General Inquiry">General Inquiry</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="contact-message">Message</label>
+                <textarea id="contact-message" class="form-control" placeholder="Describe how we can help..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">Send Message</button>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== MODALS ==================== -->
+  <div id="user-modal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="card-title">Add Sample User</h3>
+        <button type="button" class="modal-close" data-close-modal="user-modal">&times;</button>
+      </div>
+      <form id="add-user-form">
+        <div class="form-group">
+          <label class="form-label" for="new-user-name">Full Name</label>
+          <input type="text" id="new-user-name" class="form-control" placeholder="e.g. Jordan Taylor" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="new-user-email">Email Address</label>
+          <input type="email" id="new-user-email" class="form-control" placeholder="jordan@cloudsphere.io" required />
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label" for="new-user-plan">Plan</label>
+            <select id="new-user-plan" class="form-control">
+              <option value="Starter">Starter</option>
+              <option value="Pro Cloud" selected>Pro Cloud</option>
+              <option value="Enterprise">Enterprise</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="new-user-status">Status</label>
+            <select id="new-user-status" class="form-control">
+              <option value="Active" selected>Active</option>
+              <option value="Inactive">Inactive</option>
+            </select>
+          </div>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px;">
+          <button type="button" class="btn btn-ghost" data-close-modal="user-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create User</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="service-modal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="card-title" id="service-modal-title">Add Cloud Service</h3>
+        <button type="button" class="modal-close" data-close-modal="service-modal">&times;</button>
+      </div>
+      <form id="service-form">
+        <input type="hidden" id="service-edit-id" />
+        <div class="form-group">
+          <label class="form-label" for="service-name">Service Name</label>
+          <input type="text" id="service-name" class="form-control" placeholder="e.g. SphereKube Clusters" required />
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label" for="service-category">Category</label>
+            <select id="service-category" class="form-control">
+              <option value="Compute">Compute</option>
+              <option value="Storage">Storage</option>
+              <option value="Database">Database</option>
+              <option value="Networking">Networking</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="service-price">Price</label>
+            <input type="text" id="service-price" class="form-control" placeholder="$49/mo" required />
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label" for="service-region">Region</label>
+            <input type="text" id="service-region" class="form-control" placeholder="US-West (Oregon)" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="service-status">Status</label>
+            <select id="service-status" class="form-control">
+              <option value="Active">Active</option>
+              <option value="Maintenance">Maintenance</option>
+              <option value="Inactive">Inactive</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="service-specs">Specifications</label>
+          <input type="text" id="service-specs" class="form-control" placeholder="8 vCPU · 32 GB RAM · 250 GB NVMe" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="service-desc">Description</label>
+          <textarea id="service-desc" class="form-control" placeholder="Brief overview of the service..." required></textarea>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 10px;">
+          <button type="button" class="btn btn-ghost" data-close-modal="service-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Service</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       CloudSphere - Self-Contained Store, Auth, Admin & User Controllers
+       ========================================================================== */
+    const STORAGE_KEYS = {
+      USERS: 'cloudsphere_users',
+      SERVICES: 'cloudsphere_services',
+      MESSAGES: 'cloudsphere_messages',
+      ANNOUNCEMENTS: 'cloudsphere_announcements',
+      SITE_INFO: 'cloudsphere_site_info',
+      SESSION: 'cloudsphere_session'
+    };
+
+    const DEMO_CREDENTIALS = {
+      user: { email: 'user@cloudsphere.io', password: 'user123', name: 'Elena Vance', role: 'user' },
+      admin: { email: 'admin@cloudsphere.io', password: 'admin123', name: 'Alex Mercer', role: 'admin' }
+    };
+
+    const DEFAULT_DATA = {
+      users: [
+        { id: 'USR-1001', name: 'Elena Vance', email: 'user@cloudsphere.io', role: 'User', plan: 'Pro Cloud', status: 'Active', joined: '2026-01-15' },
+        { id: 'USR-1002', name: 'Marcus Chen', email: 'marcus.chen@cloudsphere.io', role: 'User', plan: 'Enterprise', status: 'Active', joined: '2026-02-08' },
+        { id: 'USR-1003', name: 'Aria Patel', email: 'aria.patel@cloudsphere.io', role: 'User', plan: 'Starter', status: 'Active', joined: '2026-03-21' },
+        { id: 'USR-1004', name: "Liam O'Connor", email: 'liam.oconnor@cloudsphere.io', role: 'User', plan: 'Pro Cloud', status: 'Inactive', joined: '2026-04-12' }
+      ],
+      services: [
+        { id: 'SRV-01', name: 'SphereCompute VM', category: 'Compute', specs: '4 vCPU · 16 GB RAM · 120 GB NVMe', price: '$29/mo', region: 'US-East (Virginia)', status: 'Active', description: 'High-frequency virtual machines with instant scaling and automated snapshots.' },
+        { id: 'SRV-02', name: 'SphereVault Object Storage', category: 'Storage', specs: '2 TB Storage · 99.999% Durability', price: '$15/mo', region: 'Global Multi-Region', status: 'Active', description: 'Encrypted object storage designed for backups, media assets, and static hosting.' },
+        { id: 'SRV-03', name: 'SphereDB Managed SQL', category: 'Database', specs: '2 vCPU · 8 GB RAM · Auto-Failover', price: '$39/mo', region: 'EU-Central (Frankfurt)', status: 'Active', description: 'Fully managed relational database clusters with point-in-time recovery.' },
+        { id: 'SRV-04', name: 'SphereEdge CDN', category: 'Networking', specs: '85+ Edge PoPs · DDoS Shield', price: '$19/mo', region: 'Global Edge', status: 'Maintenance', description: 'Low-latency content delivery and intelligent traffic routing worldwide.' }
+      ],
+      messages: [
+        { id: 'MSG-501', senderName: 'Elena Vance', senderEmail: 'user@cloudsphere.io', subject: 'Upgrade inquiry for SphereCompute VM', category: 'Billing & Plans', message: 'Hi team, we would like to scale our compute cluster from 4 vCPU to 8 vCPU next month. Could you share the prorated pricing?', date: '2026-12-07 14:22', read: false },
+        { id: 'MSG-502', senderName: 'Marcus Chen', senderEmail: 'marcus.chen@cloudsphere.io', subject: 'EU-Central latency report', category: 'Technical Support', message: "Latency to SphereDB in Frankfurt dropped by 18ms after yesterday's routing update. Everything looks solid!", date: '2026-12-06 09:45', read: true }
+      ],
+      announcements: [
+        { id: 'ANN-01', title: 'SphereEdge CDN Scheduled Optimization', tag: 'Maintenance', date: '2026-12-09', content: 'Routine edge node firmware upgrades are underway in selected Asia-Pacific PoPs. Zero downtime is expected for active routes.' },
+        { id: 'ANN-02', title: 'Introducing NVMe Gen5 Tiers on SphereCompute', tag: 'New Feature', date: '2026-12-04', content: 'All newly provisioned SphereCompute VMs now benefit from up to 40% faster disk IOPS at no additional monthly cost.' },
+        { id: 'ANN-03', title: 'Two-Factor Hardware Key Support', tag: 'Security', date: '2026-11-28', content: 'CloudSphere accounts now support FIDO2 security keys for enhanced dashboard protection.' }
+      ],
+      siteInfo: {
+        platformName: 'CloudSphere',
+        tagline: 'Unified Cloud Infrastructure & Service Console',
+        version: 'v2.4.0-static',
+        domain: 'console.cloudsphere.io',
+        primaryRegion: 'Global (12 Availability Zones)',
+        uptime: '99.98%',
+        supportEmail: 'support@cloudsphere.io',
+        environment: 'Demo Static Build'
+      }
+    };
+
+    function initStore() {
+      if (!localStorage.getItem(STORAGE_KEYS.USERS)) localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(DEFAULT_DATA.users));
+      if (!localStorage.getItem(STORAGE_KEYS.SERVICES)) localStorage.setItem(STORAGE_KEYS.SERVICES, JSON.stringify(DEFAULT_DATA.services));
+      if (!localStorage.getItem(STORAGE_KEYS.MESSAGES)) localStorage.setItem(STORAGE_KEYS.MESSAGES, JSON.stringify(DEFAULT_DATA.messages));
+      if (!localStorage.getItem(STORAGE_KEYS.ANNOUNCEMENTS)) localStorage.setItem(STORAGE_KEYS.ANNOUNCEMENTS, JSON.stringify(DEFAULT_DATA.announcements));
+      if (!localStorage.getItem(STORAGE_KEYS.SITE_INFO)) localStorage.setItem(STORAGE_KEYS.SITE_INFO, JSON.stringify(DEFAULT_DATA.siteInfo));
+    }
+
+    function getStore(key) {
+      initStore();
+      try { return JSON.parse(localStorage.getItem(key)) || []; } catch { return []; }
+    }
+
+    function setStore(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
+
+    function resetDemoData() {
+      localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(DEFAULT_DATA.users));
+      localStorage.setItem(STORAGE_KEYS.SERVICES, JSON.stringify(DEFAULT_DATA.services));
+      localStorage.setItem(STORAGE_KEYS.MESSAGES, JSON.stringify(DEFAULT_DATA.messages));
+      localStorage.setItem(STORAGE_KEYS.ANNOUNCEMENTS, JSON.stringify(DEFAULT_DATA.announcements));
+      localStorage.setItem(STORAGE_KEYS.SITE_INFO, JSON.stringify(DEFAULT_DATA.siteInfo));
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function getInitials(name) {
+      if (!name) return 'CS';
+      return name.trim().split(/\s+/).slice(0, 2).map(p => p[0].toUpperCase()).join('');
+    }
+
+    function statusBadgeClass(status) {
+      const s = (status || '').toLowerCase();
+      if (s === 'active') return 'badge-active';
+      if (s === 'maintenance') return 'badge-maintenance';
+      return 'badge-inactive';
+    }
+
+    function showToast(message, type = 'success') {
+      let container = document.getElementById('toast-container');
+      if (!container) {
+        container = document.createElement('div');
+        container.id = 'toast-container';
+        document.body.appendChild(container);
+      }
+      const toast = document.createElement('div');
+      toast.className = `toast toast-${type}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      requestAnimationFrame(() => toast.classList.add('show'));
+      setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => toast.remove(), 250);
+      }, 3000);
+    }
+
+    /* ---------- View Routing (Login / Admin / User) ---------- */
+    const viewLogin = document.getElementById('view-login');
+    const viewAdmin = document.getElementById('view-admin');
+    const viewUser = document.getElementById('view-user');
+
+    function showPortal(portal) {
+      viewLogin.classList.toggle('hidden', portal !== 'login');
+      viewAdmin.classList.toggle('hidden', portal !== 'admin');
+      viewUser.classList.toggle('hidden', portal !== 'user');
+      if (portal === 'admin') renderAdminAll();
+      if (portal === 'user') renderUserAll();
+      document.title = portal === 'admin' ? 'CloudSphere — Admin Console' : portal === 'user' ? 'CloudSphere — User Portal' : 'CloudSphere — Sign In';
+    }
+
+    function logout() {
+      localStorage.removeItem(STORAGE_KEYS.SESSION);
+      document.getElementById('login-form').reset();
+      showPortal('login');
+    }
+
+    /* ---------- Login Logic ---------- */
+    let selectedRole = 'user';
+    const roleTabs = document.querySelectorAll('.role-tab');
+    const emailInput = document.getElementById('login-email');
+    const passwordInput = document.getElementById('login-password');
+    const submitBtn = document.getElementById('login-submit-btn');
+    const demoLabel = document.getElementById('demo-role-label');
+    const demoCredsText = document.getElementById('demo-creds-text');
+    const errorBox = document.getElementById('login-error');
+
+    function updateRoleUI(role) {
+      selectedRole = role;
+      roleTabs.forEach(tab => {
+        const isActive = tab.dataset.role === role;
+        tab.classList.toggle('active', isActive);
+        tab.setAttribute('aria-selected', String(isActive));
+      });
+      const creds = DEMO_CREDENTIALS[role];
+      emailInput.placeholder = creds.email;
+      submitBtn.textContent = role === 'admin' ? 'Sign In as Admin' : 'Sign In as User';
+      demoLabel.textContent = role === 'admin' ? 'Demo Admin Credentials' : 'Demo User Credentials';
+      demoCredsText.innerHTML = `<span>Email: <code>${creds.email}</code></span><span>Password: <code>${creds.password}</code></span>`;
+      errorBox.style.display = 'none';
+    }
+
+    roleTabs.forEach(tab => tab.addEventListener('click', () => updateRoleUI(tab.dataset.role)));
+
+    document.getElementById('fill-demo-btn').addEventListener('click', () => {
+      const creds = DEMO_CREDENTIALS[selectedRole];
+      emailInput.value = creds.email;
+      passwordInput.value = creds.password;
+      errorBox.style.display = 'none';
+    });
+
+    document.getElementById('login-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = emailInput.value.trim().toLowerCase();
+      const password = passwordInput.value;
+
+      if (selectedRole === 'admin') {
+        if (email === DEMO_CREDENTIALS.admin.email && password === DEMO_CREDENTIALS.admin.password) {
+          setStore(STORAGE_KEYS.SESSION, { role: 'admin', name: DEMO_CREDENTIALS.admin.name, email: DEMO_CREDENTIALS.admin.email });
+          showPortal('admin');
+          return;
+        }
+      } else {
+        const users = getStore(STORAGE_KEYS.USERS);
+        const matched = users.find(u => u.email.toLowerCase() === email);
+        if ((email === DEMO_CREDENTIALS.user.email && password === DEMO_CREDENTIALS.user.password) || (matched && password === DEMO_CREDENTIALS.user.password)) {
+          setStore(STORAGE_KEYS.SESSION, { role: 'user', name: matched ? matched.name : DEMO_CREDENTIALS.user.name, email: matched ? matched.email : DEMO_CREDENTIALS.user.email });
+          showPortal('user');
+          return;
+        }
+      }
+
+      errorBox.textContent = `Invalid ${selectedRole} credentials. Click "Auto-fill" below to use the demo account.`;
+      errorBox.style.display = 'block';
+    });
+
+    /* ---------- Admin Navigation & Modals ---------- */
+    const adminTitles = { overview: 'Admin Dashboard', users: 'Manage Users', services: 'Cloud Services', website: 'Website Information', messages: 'Contact Messages' };
+    const adminSidebar = document.getElementById('admin-sidebar');
+    const adminOverlay = document.getElementById('admin-sidebar-overlay');
+
+    function switchAdminSection(sec) {
+      document.querySelectorAll('[data-admin-section]').forEach(b => b.classList.toggle('active', b.dataset.adminSection === sec));
+      ['overview', 'users', 'services', 'website', 'messages'].forEach(id => {
+        document.getElementById(`admin-sec-${id}`).classList.toggle('active', id === sec);
+      });
+      document.getElementById('admin-topbar-title').textContent = adminTitles[sec] || 'Admin Dashboard';
+      adminSidebar.classList.remove('open');
+      adminOverlay.classList.remove('open');
+      renderAdminAll();
+    }
+
+    document.querySelectorAll('[data-admin-section]').forEach(b => b.addEventListener('click', () => switchAdminSection(b.dataset.adminSection)));
+    document.querySelectorAll('[data-admin-jump]').forEach(b => b.addEventListener('click', () => switchAdminSection(b.dataset.adminJump)));
+    document.getElementById('admin-menu-toggle').addEventListener('click', () => { adminSidebar.classList.toggle('open'); adminOverlay.classList.toggle('open'); });
+    adminOverlay.addEventListener('click', () => { adminSidebar.classList.remove('open'); adminOverlay.classList.remove('open'); });
+    document.getElementById('admin-logout-btn').addEventListener('click', logout);
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    document.querySelectorAll('[data-close-modal]').forEach(btn => btn.addEventListener('click', () => closeModal(btn.dataset.closeModal)));
+    document.querySelectorAll('.modal-backdrop').forEach(bd => bd.addEventListener('click', e => { if (e.target === bd) bd.classList.remove('open'); }));
+
+    function renderAdminAll() {
+      const session = getStore(STORAGE_KEYS.SESSION);
+      if (session && session.name) {
+        document.getElementById('admin-name').textContent = session.name;
+        document.getElementById('admin-avatar').textContent = getInitials(session.name);
+      }
+      const users = getStore(STORAGE_KEYS.USERS);
+      const services = getStore(STORAGE_KEYS.SERVICES);
+      const messages = getStore(STORAGE_KEYS.MESSAGES);
+      const siteInfo = getStore(STORAGE_KEYS.SITE_INFO);
+      const announcements = getStore(STORAGE_KEYS.ANNOUNCEMENTS);
+
+      const activeServices = services.filter(s => s.status === 'Active').length;
+      const unread = messages.filter(m => !m.read).length;
+      const stats = [
+        { label: 'Total Users', value: users.length, sub: 'Registered demo accounts' },
+        { label: 'Active Services', value: `${activeServices}/${services.length}`, sub: 'Cloud offerings online' },
+        { label: 'Unread Messages', value: unread, sub: `${messages.length} total in inbox` },
+        { label: 'Platform Uptime', value: siteInfo.uptime || '99.98%', sub: siteInfo.version || 'v2.4.0' }
+      ];
+      document.getElementById('admin-stats-grid').innerHTML = stats.map(st => `
+        <div class="stat-card">
+          <div class="stat-top"><span class="stat-label">${escapeHtml(st.label)}</span><div class="stat-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div></div>
+          <div class="stat-value">${escapeHtml(st.value)}</div>
+          <div class="stat-sub">${escapeHtml(st.sub)}</div>
+        </div>
+      `).join('');
+
+      const recent = messages.slice(0, 3);
+      document.getElementById('overview-messages-list').innerHTML = recent.length === 0 ? '<p class="card-subtitle">No contact messages yet.</p>' : recent.map(m => `
+        <div class="message-card ${m.read ? '' : 'unread'}">
+          <div class="message-header">
+            <div><strong>${escapeHtml(m.subject)}</strong><div class="card-subtitle">${escapeHtml(m.senderName)} (${escapeHtml(m.senderEmail)})</div></div>
+            <span class="badge ${m.read ? 'badge-blue' : 'badge-warning'}">${m.read ? 'Read' : 'Unread'}</span>
+          </div>
+          <p class="message-body">${escapeHtml(m.message)}</p>
+        </div>
+      `).join('');
+
+      const tbody = document.getElementById('users-table-body');
+      tbody.innerHTML = users.length === 0 ? '<tr><td colspan="7" style="text-align:center;color:var(--text-muted);">No users found.</td></tr>' : users.map(u => `
+        <tr>
+          <td><code>${escapeHtml(u.id)}</code></td>
+          <td><strong>${escapeHtml(u.name)}</strong></td>
+          <td>${escapeHtml(u.email)}</td>
+          <td><span class="badge badge-blue">${escapeHtml(u.plan)}</span></td>
+          <td><span class="badge ${statusBadgeClass(u.status)}">${escapeHtml(u.status)}</span></td>
+          <td>${escapeHtml(u.joined)}</td>
+          <td class="actions-cell"><button class="btn btn-danger btn-sm" data-delete-user="${escapeHtml(u.id)}">Delete</button></td>
+        </tr>
+      `).join('');
+      tbody.querySelectorAll('[data-delete-user]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          setStore(STORAGE_KEYS.USERS, getStore(STORAGE_KEYS.USERS).filter(u => u.id !== btn.dataset.deleteUser));
+          showToast('User removed from directory.');
+          renderAdminAll();
+        });
+      });
+
+      const srvGrid = document.getElementById('admin-services-grid');
+      srvGrid.innerHTML = services.length === 0 ? '<p class="card-subtitle">No cloud services configured.</p>' : services.map(s => `
+        <div class="service-card">
+          <div>
+            <div class="service-meta"><span class="badge badge-blue">${escapeHtml(s.category)}</span><span class="badge ${statusBadgeClass(s.status)}">${escapeHtml(s.status)}</span></div>
+            <h3 class="service-name">${escapeHtml(s.name)}</h3>
+            <p class="service-desc" style="margin-top:6px;">${escapeHtml(s.description)}</p>
+          </div>
+          <div class="service-specs">${escapeHtml(s.specs)}<br><span style="color:var(--text-muted);">Region: ${escapeHtml(s.region)}</span></div>
+          <div class="service-footer">
+            <span class="service-price">${escapeHtml(s.price)}</span>
+            <div class="actions-cell">
+              <button class="btn btn-secondary btn-sm" data-edit-service="${escapeHtml(s.id)}">Edit</button>
+              <button class="btn btn-danger btn-sm" data-delete-service="${escapeHtml(s.id)}">Delete</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+      srvGrid.querySelectorAll('[data-edit-service]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const srv = getStore(STORAGE_KEYS.SERVICES).find(s => s.id === btn.dataset.editService);
+          if (!srv) return;
+          document.getElementById('service-modal-title').textContent = 'Edit Cloud Service';
+          document.getElementById('service-edit-id').value = srv.id;
+          document.getElementById('service-name').value = srv.name;
+          document.getElementById('service-category').value = srv.category;
+          document.getElementById('service-price').value = srv.price;
+          document.getElementById('service-region').value = srv.region;
+          document.getElementById('service-status').value = srv.status;
+          document.getElementById('service-specs').value = srv.specs;
+          document.getElementById('service-desc').value = srv.description;
+          openModal('service-modal');
+        });
+      });
+      srvGrid.querySelectorAll('[data-delete-service]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          setStore(STORAGE_KEYS.SERVICES, getStore(STORAGE_KEYS.SERVICES).filter(s => s.id !== btn.dataset.deleteService));
+          showToast('Cloud service deleted.');
+          renderAdminAll();
+        });
+      });
+
+      const infoFields = [
+        { label: 'Platform Name', value: siteInfo.platformName },
+        { label: 'Version', value: siteInfo.version },
+        { label: 'Console Domain', value: siteInfo.domain },
+        { label: 'Primary Region', value: siteInfo.primaryRegion },
+        { label: 'Global Uptime', value: siteInfo.uptime },
+        { label: 'Support Email', value: siteInfo.supportEmail },
+        { label: 'Environment', value: siteInfo.environment },
+        { label: 'Tagline', value: siteInfo.tagline }
+      ];
+      document.getElementById('website-info-grid').innerHTML = infoFields.map(f => `
+        <div class="info-item"><div class="info-item-label">${escapeHtml(f.label)}</div><div class="info-item-value">${escapeHtml(f.value)}</div></div>
+      `).join('');
+      document.getElementById('admin-announcements-list').innerHTML = announcements.map(a => `
+        <div class="message-card">
+          <div class="message-header"><strong>${escapeHtml(a.title)}</strong><span class="badge badge-blue">${escapeHtml(a.tag)} · ${escapeHtml(a.date)}</span></div>
+          <p class="message-body" style="margin-bottom:0;">${escapeHtml(a.content)}</p>
+        </div>
+      `).join('');
+
+      const msgEl = document.getElementById('messages-list');
+      msgEl.innerHTML = messages.length === 0 ? '<p class="card-subtitle">No contact messages in inbox.</p>' : messages.map(m => `
+        <div class="message-card ${m.read ? '' : 'unread'}">
+          <div class="message-header">
+            <div><strong>${escapeHtml(m.subject)}</strong><div class="card-subtitle">${escapeHtml(m.senderName)} (${escapeHtml(m.senderEmail)}) · ${escapeHtml(m.category)} · ${escapeHtml(m.date)}</div></div>
+            <span class="badge ${m.read ? 'badge-blue' : 'badge-warning'}">${m.read ? 'Read' : 'Unread'}</span>
+          </div>
+          <p class="message-body">${escapeHtml(m.message)}</p>
+          <div class="actions-cell">
+            <button class="btn btn-secondary btn-sm" data-toggle-read="${escapeHtml(m.id)}">${m.read ? 'Mark Unread' : 'Mark Read'}</button>
+            <button class="btn btn-danger btn-sm" data-delete-msg="${escapeHtml(m.id)}">Delete</button>
+          </div>
+        </div>
+      `).join('');
+      msgEl.querySelectorAll('[data-toggle-read]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const list = getStore(STORAGE_KEYS.MESSAGES);
+          const item = list.find(m => m.id === btn.dataset.toggleRead);
+          if (item) item.read = !item.read;
+          setStore(STORAGE_KEYS.MESSAGES, list);
+          renderAdminAll();
+        });
+      });
+      msgEl.querySelectorAll('[data-delete-msg]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          setStore(STORAGE_KEYS.MESSAGES, getStore(STORAGE_KEYS.MESSAGES).filter(m => m.id !== btn.dataset.deleteMsg));
+          showToast('Message deleted.');
+          renderAdminAll();
+        });
+      });
+    }
+
+    document.getElementById('open-add-user-btn').addEventListener('click', () => { document.getElementById('add-user-form').reset(); openModal('user-modal'); });
+    document.getElementById('add-user-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const users = getStore(STORAGE_KEYS.USERS);
+      const newUser = {
+        id: 'USR-' + Math.floor(1000 + Math.random() * 9000),
+        name: document.getElementById('new-user-name').value.trim(),
+        email: document.getElementById('new-user-email').value.trim(),
+        role: 'User',
+        plan: document.getElementById('new-user-plan').value,
+        status: document.getElementById('new-user-status').value,
+        joined: new Date().toISOString().slice(0, 10)
+      };
+      users.unshift(newUser);
+      setStore(STORAGE_KEYS.USERS, users);
+      closeModal('user-modal');
+      showToast(`Added user "${newUser.name}".`);
+      renderAdminAll();
+    });
+
+    document.getElementById('open-add-service-btn').addEventListener('click', () => {
+      document.getElementById('service-modal-title').textContent = 'Add Cloud Service';
+      document.getElementById('service-form').reset();
+      document.getElementById('service-edit-id').value = '';
+      openModal('service-modal');
+    });
+    document.getElementById('service-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const editId = document.getElementById('service-edit-id').value;
+      const services = getStore(STORAGE_KEYS.SERVICES);
+      const payload = {
+        id: editId || 'SRV-' + Math.floor(10 + Math.random() * 90),
+        name: document.getElementById('service-name').value.trim(),
+        category: document.getElementById('service-category').value,
+        price: document.getElementById('service-price').value.trim(),
+        region: document.getElementById('service-region').value.trim(),
+        status: document.getElementById('service-status').value,
+        specs: document.getElementById('service-specs').value.trim(),
+        description: document.getElementById('service-desc').value.trim()
+      };
+      if (editId) {
+        const idx = services.findIndex(s => s.id === editId);
+        if (idx !== -1) services[idx] = payload;
+        showToast(`Updated "${payload.name}".`);
+      } else {
+        services.push(payload);
+        showToast(`Added "${payload.name}".`);
+      }
+      setStore(STORAGE_KEYS.SERVICES, services);
+      closeModal('service-modal');
+      renderAdminAll();
+    });
+
+    document.getElementById('reset-demo-btn').addEventListener('click', () => {
+      resetDemoData();
+      showToast('Demo data restored to defaults.');
+      renderAdminAll();
+    });
+
+    /* ---------- User Navigation & Logic ---------- */
+    const userTitles = { dashboard: 'User Dashboard', profile: 'My Profile', services: 'Cloud Services', announcements: 'Announcements', contact: 'Contact Support' };
+    const userSidebar = document.getElementById('user-sidebar');
+    const userOverlay = document.getElementById('user-sidebar-overlay');
+
+    function switchUserSection(sec) {
+      document.querySelectorAll('[data-user-section]').forEach(b => b.classList.toggle('active', b.dataset.userSection === sec));
+      ['dashboard', 'profile', 'services', 'announcements', 'contact'].forEach(id => {
+        document.getElementById(`user-sec-${id}`).classList.toggle('active', id === sec);
+      });
+      document.getElementById('user-topbar-title').textContent = userTitles[sec] || 'User Dashboard';
+      userSidebar.classList.remove('open');
+      userOverlay.classList.remove('open');
+      renderUserAll();
+    }
+
+    document.querySelectorAll('[data-user-section]').forEach(b => b.addEventListener('click', () => switchUserSection(b.dataset.userSection)));
+    document.querySelectorAll('[data-user-jump]').forEach(b => b.addEventListener('click', () => switchUserSection(b.dataset.userJump)));
+    document.getElementById('user-menu-toggle').addEventListener('click', () => { userSidebar.classList.toggle('open'); userOverlay.classList.toggle('open'); });
+    userOverlay.addEventListener('click', () => { userSidebar.classList.remove('open'); userOverlay.classList.remove('open'); });
+    document.getElementById('user-logout-btn').addEventListener('click', logout);
+
+    function getCurrentUserRecord() {
+      const session = getStore(STORAGE_KEYS.SESSION) || {};
+      const users = getStore(STORAGE_KEYS.USERS);
+      return users.find(u => session.email && u.email.toLowerCase() === session.email.toLowerCase()) || {
+        id: 'USR-1001',
+        name: session.name || 'Elena Vance',
+        email: session.email || 'user@cloudsphere.io',
+        role: 'User',
+        plan: 'Pro Cloud',
+        status: 'Active',
+        joined: '2026-01-15'
+      };
+    }
+
+    function renderUserServiceCards(targetId, list) {
+      const container = document.getElementById(targetId);
+      container.innerHTML = list.length === 0 ? '<p class="card-subtitle">No cloud services available.</p>' : list.map(s => `
+        <div class="service-card">
+          <div>
+            <div class="service-meta"><span class="badge badge-blue">${escapeHtml(s.category)}</span><span class="badge ${statusBadgeClass(s.status)}">${escapeHtml(s.status)}</span></div>
+            <h3 class="service-name">${escapeHtml(s.name)}</h3>
+            <p class="service-desc" style="margin-top:6px;">${escapeHtml(s.description)}</p>
+          </div>
+          <div class="service-specs">${escapeHtml(s.specs)}<br><span style="color:var(--text-muted);">Region: ${escapeHtml(s.region)}</span></div>
+          <div class="service-footer">
+            <span class="service-price">${escapeHtml(s.price)}</span>
+            <button class="btn btn-secondary btn-sm" data-inquire="${escapeHtml(s.name)}">Inquire</button>
+          </div>
+        </div>
+      `).join('');
+      container.querySelectorAll('[data-inquire]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById('contact-subject').value = `Inquiry about ${btn.dataset.inquire}`;
+          switchUserSection('contact');
+        });
+      });
+    }
+
+    function renderUserAll() {
+      const currentUser = getCurrentUserRecord();
+      document.getElementById('user-sidebar-name').textContent = currentUser.name;
+      document.getElementById('user-sidebar-plan').textContent = currentUser.plan;
+      document.getElementById('user-avatar').textContent = getInitials(currentUser.name);
+
+      if (!document.getElementById('contact-name').value) document.getElementById('contact-name').value = currentUser.name;
+      if (!document.getElementById('contact-email').value) document.getElementById('contact-email').value = currentUser.email;
+
+      const services = getStore(STORAGE_KEYS.SERVICES);
+      const announcements = getStore(STORAGE_KEYS.ANNOUNCEMENTS);
+      const siteInfo = getStore(STORAGE_KEYS.SITE_INFO);
+      const activeServices = services.filter(s => s.status === 'Active');
+
+      const stats = [
+        { label: 'Available Services', value: activeServices.length, sub: `${services.length} total catalog items` },
+        { label: 'Announcements', value: announcements.length, sub: 'Latest platform updates' },
+        { label: 'Your Plan', value: currentUser.plan, sub: `Status: ${currentUser.status}` },
+        { label: 'Platform Uptime', value: siteInfo.uptime || '99.98%', sub: siteInfo.primaryRegion || 'Global' }
+      ];
+      document.getElementById('user-stats-grid').innerHTML = stats.map(st => `
+        <div class="stat-card">
+          <div class="stat-top"><span class="stat-label">${escapeHtml(st.label)}</span><div class="stat-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></div></div>
+          <div class="stat-value">${escapeHtml(st.value)}</div>
+          <div class="stat-sub">${escapeHtml(st.sub)}</div>
+        </div>
+      `).join('');
+
+      renderUserServiceCards('user-overview-services', services.slice(0, 3));
+      renderUserServiceCards('user-services-grid', services);
+
+      const badge = document.getElementById('profile-status-badge');
+      badge.className = `badge ${statusBadgeClass(currentUser.status)}`;
+      badge.textContent = currentUser.status;
+      const profileFields = [
+        { label: 'Full Name', value: currentUser.name },
+        { label: 'Email Address', value: currentUser.email },
+        { label: 'Account ID', value: currentUser.id },
+        { label: 'Role', value: currentUser.role },
+        { label: 'Subscription Plan', value: currentUser.plan },
+        { label: 'Member Since', value: currentUser.joined }
+      ];
+      document.getElementById('profile-info-grid').innerHTML = profileFields.map(f => `
+        <div class="info-item"><div class="info-item-label">${escapeHtml(f.label)}</div><div class="info-item-value">${escapeHtml(f.value)}</div></div>
+      `).join('');
+
+      document.getElementById('user-announcements-list').innerHTML = announcements.length === 0 ? '<p class="card-subtitle">No announcements posted.</p>' : announcements.map(a => `
+        <div class="message-card">
+          <div class="message-header"><strong>${escapeHtml(a.title)}</strong><span class="badge badge-blue">${escapeHtml(a.tag)} · ${escapeHtml(a.date)}</span></div>
+          <p class="message-body" style="margin-bottom:0;">${escapeHtml(a.content)}</p>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const messages = getStore(STORAGE_KEYS.MESSAGES);
+      const now = new Date();
+      messages.unshift({
+        id: 'MSG-' + Math.floor(100 + Math.random() * 900),
+        senderName: document.getElementById('contact-name').value.trim(),
+        senderEmail: document.getElementById('contact-email').value.trim(),
+        subject: document.getElementById('contact-subject').value.trim(),
+        category: document.getElementById('contact-category').value,
+        message: document.getElementById('contact-message').value.trim(),
+        date: `${now.toISOString().slice(0, 10)} ${now.toTimeString().slice(0, 5)}`,
+        read: false
+      });
+      setStore(STORAGE_KEYS.MESSAGES, messages);
+      document.getElementById('contact-subject').value = '';
+      document.getElementById('contact-message').value = '';
+      showToast('Message sent to CloudSphere Admin!');
+    });
+
+    /* ---------- Initial Boot ---------- */
+    initStore();
+    const existingSession = getStore(STORAGE_KEYS.SESSION);
+    if (existingSession && existingSession.role === 'admin') showPortal('admin');
+    else if (existingSession && existingSession.role === 'user') showPortal('user');
+    else showPortal('login');
+  </script>
+</body>
+</html>
